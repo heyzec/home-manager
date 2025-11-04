@@ -383,9 +383,9 @@ in
 
   config = mkIf cfg.enable {
     warnings = [
-      (mkIf (allProfilesExceptDefault != { } && cfg.mutableExtensionsDir)
-        "programs.vscode.mutableExtensionsDir can be used only if no profiles apart from default are set."
-      )
+      # (mkIf (allProfilesExceptDefault != { } && cfg.mutableExtensionsDir)
+      #   "programs.vscode.mutableExtensionsDir can be used only if no profiles apart from default are set."
+      # )
       (mkIf
         (
           (lib.filterAttrs (
@@ -511,7 +511,7 @@ in
                 builtins.attrNames (builtins.readDir (ext + "/${subDir}"))
             );
         in
-        if (cfg.mutableExtensionsDir && allProfilesExceptDefault == { }) then
+        if (cfg.mutableExtensionsDir)  then
           # Mutable extensions dir can only occur when only default profile is set.
           # Force regenerating extensions.json using the below method,
           # causes VSCode to create the extensions.json with all the extensions
